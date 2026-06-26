@@ -1,0 +1,17 @@
+{
+  "name": "TETA+PI Verification Protocol",
+  "version": "1.0",
+  "description": "Trust infrastructure for the Agent Internet",
+  "mcp_endpoint": "https://tetapi.dev/mcp",
+  "capabilities": [
+    "entity_verification",
+    "endpoint_verification",
+    "intent_routing"
+  ],
+  "entity_types": ["business", "person", "organization"],
+  "verification_levels": [
+    "registry_attested",
+    "c2pa_verified",
+    "btc_confirmed"
+  ]
+}
