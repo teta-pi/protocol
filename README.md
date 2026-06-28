@@ -1,33 +1,61 @@
-# TETA+PI Protocol
+# TETA+PI Protocol (Θ+π)
 
-Open verification protocol for the Agent Internet.
+> The central trust registry for Agent Internet.
+> As ICANN is for domains. As CA/Browser Forum is for SSL.
 
-## What is TETA+PI?
+**TETA+PI** verifies any entity — business, journalist, creator, or organization — so AI agents can trust who they're talking to.
 
-TETA+PI is trust infrastructure for the Agent Internet.
-AI agents are already searching, booking, and transacting autonomously —
-but there's no standard way to verify the businesses and people they're dealing with.
-TETA+PI closes that gap.
+## The Problem
 
-## How it works
+Agent protocols (MCP, A2A) handle connectivity. None handle identity, verification, or provenance.
 
-1. Entity creates a verified profile → becomes a verified endpoint
-2. Adds blocks (text / file / video) → signed with C2PA + Bitcoin OpenTimestamps
-3. Gets found by agents → via Intent Graph and MCP interface
+## The Solution
 
-## Verification levels
+A central trust registry where entities establish cryptographically verified identities. AI agents query it via MCP before interacting with any entity.
 
-- Level 1 — Registry attested: cross-referenced with 21+ official registries
-- Level 2 — Fully verified: C2PA signed + Bitcoin timestamp
-- Level 3 — Live verified: active PI Camera stream
+## Verification Levels
 
-## The analogy
+| Level | Name | Method |
+|-------|------|--------|
+| ●○○ L1 | Registry Attested | Cross-referenced with 21+ official registries |
+| ●●○ L2 | Fully Verified | C2PA signed blocks + Bitcoin OpenTimestamps |
+| ●●◌ L3 | Live Verified | Active PI Camera stream · real-time verification |
 
-SSL made HTTPS trustworthy.
-MCP connected agents to tools.
-TETA+PI makes entities in the Agent Internet verifiable.
+## MCP Integration
+
+```yaml
+mcp_servers:
+  - name: teta-pi
+    url: https://tetapi.dev/mcp
+    auth: Bearer
+```
+
+### MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| `search_entities` | Query verified entities by intent and jurisdiction |
+| `get_entity_profile` | Resolve full verified profile with blocks and provenance |
+| `verify_endpoint` | Verify an agent endpoint belongs to a declared entity |
+| `get_verification_proof` | Return C2PA + Bitcoin timestamp proof chain |
+| `resolve_intent` | Route a user intent to the right verified entity |
+
+## Architecture
+
+```
+Entity Layer       → Profile · Blocks · Privacy Toggle · EntityType
+Verification Layer → C2PA · Bitcoin OpenTimestamps · Endpoint Verification
+Protocol Layer     → MCP Server · Intent Graph · /.well-known/agent.json · Root CA
+```
+
+## Trust Architecture
+
+TETA+PI operates as Root CA. Enterprise customers receive a delegated CA. Forks are welcome under MIT — but without the Root CA, third-party trust cannot be guaranteed.
+
+This is the same model as the CA/Browser Forum: open standards, centralized trust anchor.
 
 ## License
-MIT — open standard, free to implement and fork.
 
-🌐 [tetapi.dev](https://tetapi.dev)
+MIT License © 2026 TETA+PI · tetapi.dev
+
+> Verification = Visibility. Without verification, an entity does not exist in Agent Internet for agents.
