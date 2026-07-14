@@ -1,3 +1,11 @@
+> 🗄 **Archived 2026-07-14.** This repo pre-dated the real implementation —
+> README/LICENSE only, no code. Canonical docs (architecture, verification
+> levels, MCP tools) now live in [`teta-pi/infra`](https://github.com/teta-pi/infra);
+> the live implementation is [`teta-pi/api`](https://github.com/teta-pi/api),
+> [`teta-pi/mcp`](https://github.com/teta-pi/mcp), and
+> [`teta-pi/web`](https://github.com/teta-pi/web). The connect URL below is
+> also stale — the real one is `https://mcp.tetapi.dev/sse`.
+
 # TETA+PI Protocol (Θ+π)
 
 > The central trust registry for Agent Internet.
